@@ -19,7 +19,7 @@ export const Navbar = () => {
       <nav className={styles.navbar}>
         <a href="#" className={styles.brand}>
           <span className={styles.brandBracket}>&lt;</span>
-          <span className={styles.brandName}>bitwisebro</span>
+          <span className={styles.brandName}>janigaurav</span>
           <span className={styles.brandBracket}> /&gt;</span>
           <span className={styles.statusDot} title="Online / Open to Work"></span>
         </a>

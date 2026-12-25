@@ -14,7 +14,7 @@ export const Footer = () => {
         <div className={styles.topRow}>
           <a href="#" className={styles.brand}>
             <span className={styles.bracket}>&lt;</span>
-            <span className={styles.name}>bitwisebro</span>
+            <span className={styles.name}>janigaurav</span>
             <span className={styles.bracket}> /&gt;</span>
           </a>
 

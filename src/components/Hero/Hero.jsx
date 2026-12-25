@@ -136,7 +136,7 @@ export const Hero = () => {
               {activeTab === "selenium" && (
                 <pre className={styles.codeBlock}>
                   <code>
-                    <span className={styles.cKeyword}>package</span> com.bitwisebro.framework.core;{"\n\n"}
+                    <span className={styles.cKeyword}>package</span> com.janigaurav.framework.core;{"\n\n"}
                     <span className={styles.cKeyword}>public class</span> <span className={styles.cType}>TestEngine</span> <span className={styles.cKeyword}>extends</span> <span className={styles.cType}>BaseSuite</span> &#123;{"\n"}
                     {"  "}<span className={styles.cAnnotation}>@BeforeMethod</span>{"\n"}
                     {"  "}<span className={styles.cKeyword}>public void</span> <span className={styles.cFunc}>setupDriver</span>(@Optional(<span className={styles.cString}>&quot;chrome&quot;</span>) String browser) &#123;{"\n"}
