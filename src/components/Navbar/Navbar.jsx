@@ -1,56 +1,91 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import styles from "./Navbar.module.css";
 import { Icon } from "../common/Icons";
+
+const NAV_ITEMS = [
+  { href: "#about", label: "About", id: "about" },
+  { href: "#skills", label: "Skills", id: "skills" },
+  { href: "#experience", label: "Experience", id: "experience" },
+  { href: "#projects", label: "Projects", id: "projects" },
+  { href: "#notes", label: "Notes", id: "notes" },
+  { href: "#contact", label: "Contact", id: "contact" },
+];
 
 export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
+
+      let current = "";
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          current = item.id;
+        }
+      }
+      setActiveSection(current);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onPointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const media = window.matchMedia("(min-width: 961px)");
+    const onMediaChange = () => {
+      if (media.matches) setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    media.addEventListener("change", onMediaChange);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+      media.removeEventListener("change", onMediaChange);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+    <header ref={headerRef} className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <nav className={styles.navbar}>
         <a href="#" className={styles.brand}>
           <span className={styles.brandBracket}>&lt;</span>
           <span className={styles.brandName}>janigaurav</span>
           <span className={styles.brandBracket}> /&gt;</span>
-          <span className={styles.statusDot} title="Online / Open to Work"></span>
         </a>
 
         {/* Desktop Nav Items */}
         <ul className={styles.navLinks}>
-          <li>
-            <a href="#about" className={styles.navLink}>
-              About
-            </a>
-          </li>
-          <li>
-            <a href="#skills" className={styles.navLink}>
-              Skills
-            </a>
-          </li>
-          <li>
-            <a href="#experience" className={styles.navLink}>
-              Experience
-            </a>
-          </li>
-          <li>
-            <a href="#projects" className={styles.navLink}>
-              Projects
-            </a>
-          </li>
-          <li>
-            <a href="#contact" className={styles.navLink}>
-              Contact
-            </a>
-          </li>
+          {NAV_ITEMS.map((item) => (
+            <li key={item.id}>
+              <a
+                href={item.href}
+                className={`${styles.navLink} ${activeSection === item.id ? styles.navLinkActive : ""}`}
+                aria-current={activeSection === item.id ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
 
         {/* Action Group */}
@@ -71,7 +106,7 @@ export const Navbar = () => {
             className={styles.contactBtn}
             aria-label="LinkedIn Profile"
           >
-            <Icon name="LinkedIn" size={16} />
+            <Icon name="LinkedIn" size={15} />
             <span>LinkedIn</span>
             <Icon name="ArrowUpRight" size={13} />
           </a>
@@ -80,7 +115,9 @@ export const Navbar = () => {
           <button
             className={styles.menuToggle}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
           >
             <Icon name={menuOpen ? "Close" : "Menu"} size={22} />
           </button>
@@ -88,33 +125,22 @@ export const Navbar = () => {
       </nav>
 
       {/* Mobile Drawer */}
-      <div className={`${styles.mobileDrawer} ${menuOpen ? styles.drawerOpen : ""}`}>
+      <div
+        id="site-menu"
+        className={`${styles.mobileDrawer} ${menuOpen ? styles.drawerOpen : ""}`}
+      >
         <ul className={styles.mobileLinks}>
-          <li>
-            <a href="#about" onClick={() => setMenuOpen(false)}>
-              About
-            </a>
-          </li>
-          <li>
-            <a href="#skills" onClick={() => setMenuOpen(false)}>
-              Skills
-            </a>
-          </li>
-          <li>
-            <a href="#experience" onClick={() => setMenuOpen(false)}>
-              Experience
-            </a>
-          </li>
-          <li>
-            <a href="#projects" onClick={() => setMenuOpen(false)}>
-              Projects
-            </a>
-          </li>
-          <li>
-            <a href="#contact" onClick={() => setMenuOpen(false)}>
-              Contact
-            </a>
-          </li>
+          {NAV_ITEMS.map((item) => (
+            <li key={item.id}>
+              <a
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                aria-current={activeSection === item.id ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
         <div className={styles.mobileActions}>
           <a
