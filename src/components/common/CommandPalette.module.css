@@ -1,0 +1,112 @@
+@import "../../vars.css";
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 8, 15, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1rem 1rem;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 540px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.escKey {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  padding: 0.18rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid var(--color-border);
+  background: var(--color-chip-bg);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0.45rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.itemBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 9px;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+  text-align: left;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.itemBtn:hover,
+.itemBtn:focus-visible {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+  outline: none;
+}
+
+.itemLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.itemLeft svg {
+  color: var(--color-accent-light);
+  flex-shrink: 0;
+}
+
+.itemHint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.empty {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+}

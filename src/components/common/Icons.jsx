@@ -375,6 +375,51 @@ export const Icon = ({ name, size = 20, className = "", color = "currentColor" }
         </svg>
       );
 
+    case "Play":
+      return (
+        <svg {...props} viewBox="0 0 24 24">
+          <polygon points="6 4 20 12 6 20 6 4" />
+        </svg>
+      );
+
+    case "RotateCcw":
+      return (
+        <svg {...props} viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      );
+
+    case "Command":
+      return (
+        <svg {...props} viewBox="0 0 24 24">
+          <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+        </svg>
+      );
+
+    case "Search":
+      return (
+        <svg {...props} viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      );
+
+    case "Sun":
+      return (
+        <svg {...props} viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      );
+
+    case "Moon":
+      return (
+        <svg {...props} viewBox="0 0 24 24">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...props} viewBox="0 0 24 24">
