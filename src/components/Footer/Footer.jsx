@@ -49,7 +49,7 @@ export const Footer = () => {
               <Icon name="LinkedIn" size={18} />
             </a>
             <a
-              href="https://github.com/bitwisebro"
+              href="https://github.com/janigaurav"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"

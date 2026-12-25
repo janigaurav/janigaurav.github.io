@@ -48,7 +48,7 @@ export const Hero = () => {
               <Icon name="ArrowUpRight" size={13} />
             </a>
             <a
-              href="https://github.com/bitwisebro"
+              href="https://github.com/janigaurav"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.gitHubBtn}
@@ -157,7 +157,7 @@ export const Hero = () => {
                 <pre className={styles.codeBlock}>
                   <code>
                     &#123;{"\n"}
-                    {"  "}<span className={styles.cKey}>&quot;engineer&quot;</span>: <span className={styles.cString}>&quot;Gaurav Jani (bitwisebro)&quot;</span>,{"\n"}
+                    {"  "}<span className={styles.cKey}>&quot;engineer&quot;</span>: <span className={styles.cString}>&quot;Gaurav Jani (janigaurav)&quot;</span>,{"\n"}
                     {"  "}<span className={styles.cKey}>&quot;currentRole&quot;</span>: <span className={styles.cString}>&quot;SDET - II @ Diligent&quot;</span>,{"\n"}
                     {"  "}<span className={styles.cKey}>&quot;location&quot;</span>: <span className={styles.cString}>&quot;Bengaluru, India&quot;</span>,{"\n"}
                     {"  "}<span className={styles.cKey}>&quot;metrics&quot;</span>: &#123;{"\n"}

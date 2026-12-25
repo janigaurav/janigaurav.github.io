@@ -56,7 +56,7 @@ export const Navbar = () => {
         {/* Action Group */}
         <div className={styles.actions}>
           <a
-            href="https://github.com/bitwisebro"
+            href="https://github.com/janigaurav"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.iconBtn}

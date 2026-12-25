@@ -54,7 +54,7 @@ export const Contact = () => {
             </a>
 
             <a
-              href="https://github.com/bitwisebro"
+              href="https://github.com/janigaurav"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialCard}
@@ -64,7 +64,7 @@ export const Contact = () => {
               </div>
               <div className={styles.socialInfo}>
                 <span className={styles.socialPlatform}>GitHub</span>
-                <span className={styles.socialHandle}>github.com/bitwisebro</span>
+                <span className={styles.socialHandle}>github.com/janigaurav</span>
               </div>
               <Icon name="ArrowUpRight" size={16} className={styles.socialArrow} />
             </a>

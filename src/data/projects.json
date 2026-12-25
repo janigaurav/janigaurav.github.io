@@ -15,8 +15,8 @@
       "Node.js",
       "Webhooks"
     ],
-    "demo": "https://github.com/bitwisebro/Serverless-Telegram-Bot",
-    "source": "https://github.com/bitwisebro/Serverless-Telegram-Bot",
+    "demo": "https://github.com/janigaurav/Serverless-Telegram-Bot",
+    "source": "https://github.com/janigaurav/Serverless-Telegram-Bot",
     "badge": "Serverless Cloud"
   },
   {
@@ -35,8 +35,8 @@
       "CI/CD",
       "Docker"
     ],
-    "demo": "https://github.com/bitwisebro",
-    "source": "https://github.com/bitwisebro",
+    "demo": "https://github.com/janigaurav",
+    "source": "https://github.com/janigaurav",
     "badge": "Modern Testing"
   },
   {
@@ -56,8 +56,8 @@
       "Maven",
       "POM"
     ],
-    "demo": "https://github.com/bitwisebro/OrangeHRM-Selenium-POC",
-    "source": "https://github.com/bitwisebro/OrangeHRM-Selenium-POC",
+    "demo": "https://github.com/janigaurav/OrangeHRM-Selenium-POC",
+    "source": "https://github.com/janigaurav/OrangeHRM-Selenium-POC",
     "badge": "Enterprise Framework"
   },
   {
@@ -75,8 +75,8 @@
       "REST APIs",
       "OSINT / Tooling"
     ],
-    "demo": "https://github.com/bitwisebro/handlehunt",
-    "source": "https://github.com/bitwisebro/handlehunt",
+    "demo": "https://github.com/janigaurav/handlehunt",
+    "source": "https://github.com/janigaurav/handlehunt",
     "badge": "Handle Intelligence"
   },
   {
@@ -94,8 +94,8 @@
       "CLI Tooling",
       "Automation"
     ],
-    "demo": "https://github.com/bitwisebro/My-Termux-Styling",
-    "source": "https://github.com/bitwisebro/My-Termux-Styling",
+    "demo": "https://github.com/janigaurav/My-Termux-Styling",
+    "source": "https://github.com/janigaurav/My-Termux-Styling",
     "badge": "Open Source CLI"
   },
   {
@@ -113,8 +113,8 @@
       "JSON Architecture",
       "API Design"
     ],
-    "demo": "https://github.com/bitwisebro/ramayana-api",
-    "source": "https://github.com/bitwisebro/ramayana-api",
+    "demo": "https://github.com/janigaurav/ramayana-api",
+    "source": "https://github.com/janigaurav/ramayana-api",
     "badge": "Public REST API"
   },
   {
@@ -132,8 +132,8 @@
       "Node.js / Python",
       "JSON Data Engine"
     ],
-    "demo": "https://github.com/bitwisebro/Marathi-Shabdakosh",
-    "source": "https://github.com/bitwisebro/Marathi-Shabdakosh",
+    "demo": "https://github.com/janigaurav/Marathi-Shabdakosh",
+    "source": "https://github.com/janigaurav/Marathi-Shabdakosh",
     "badge": "Lexical Engine"
   },
   {
@@ -152,8 +152,8 @@
       "JSON",
       "Bash"
     ],
-    "demo": "https://github.com/bitwisebro/VidurBot",
-    "source": "https://github.com/bitwisebro/VidurBot",
+    "demo": "https://github.com/janigaurav/VidurBot",
+    "source": "https://github.com/janigaurav/VidurBot",
     "badge": "Backend Service"
   }
 ]

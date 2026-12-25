@@ -84,13 +84,13 @@ export const Projects = () => {
                 <p>Explore all automated suites, scripts, and open-source contributions on GitHub.</p>
               </div>
               <a
-                href="https://github.com/bitwisebro"
+                href="https://github.com/janigaurav"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.calloutBtn}
               >
                 <Icon name="GitHub" size={18} />
-                <span>Visit @bitwisebro on GitHub</span>
+                <span>Visit @janigaurav on GitHub</span>
                 <Icon name="ArrowUpRight" size={14} />
               </a>
             </div>

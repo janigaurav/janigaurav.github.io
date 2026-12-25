@@ -60,7 +60,7 @@ export const About = () => {
               </div>
               <div className={styles.profileInfo}>
                 <h3 className={styles.profileName}>Gaurav Jani</h3>
-                <p className={styles.profileHandle}>@bitwisebro</p>
+                <p className={styles.profileHandle}>@janigaurav</p>
                 <div className={styles.profileRoleBadge}>
                   <Icon name="ShieldCheck" size={14} />
                   <span>SDET - II @ Diligent</span>
@@ -100,7 +100,7 @@ export const About = () => {
                 <span>LinkedIn</span>
               </a>
               <a
-                href="https://github.com/bitwisebro"
+                href="https://github.com/janigaurav"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
