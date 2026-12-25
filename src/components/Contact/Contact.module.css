@@ -1,220 +1,158 @@
 @import "../../vars.css";
 
-.contactSection {
-  position: relative;
-  padding: 6rem 1.5rem;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.contentCard {
-  background: var(--color-surface-card);
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
-  padding: 4rem 3rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.5),
-    0 0 50px rgba(99, 102, 241, 0.08);
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.glowSpot {
-  position: absolute;
-  top: -120px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(400px, 90vw);
-  height: 250px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
-  filter: blur(60px);
-  pointer-events: none;
-}
-
-.cardHeader {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  max-width: 650px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.sectionTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  padding: 0.35rem 0.85rem;
-  border-radius: 100px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.title {
-  font-size: clamp(2rem, 3.5vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-  line-height: 1.2;
-}
-
-.subtitle {
-  color: var(--color-text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-
-.ctaWrapper {
-  margin: 2.5rem 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  box-sizing: border-box;
-}
-
-.linkedinPrimaryBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
-  color: #fff;
-  padding: 1rem 2.2rem;
-  border-radius: 14px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 8px 30px rgba(10, 102, 194, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: all var(--transition-normal);
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.linkedinPrimaryBtn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(10, 102, 194, 0.6);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-/* Social Grid */
-.socialGrid {
+.contactCard {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-  width: 100%;
-  max-width: 650px;
-  box-sizing: border-box;
-}
-
-.socialCard {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  padding: 1.25rem;
-  display: flex;
+  grid-template-columns: minmax(0, 1.3fr) auto;
   align-items: center;
-  gap: 1rem;
-  text-decoration: none;
-  transition: all var(--transition-normal);
-  text-align: left;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-.socialCard:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(99, 102, 241, 0.4);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-}
-
-.socialIcon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  gap: 2rem 2.5rem;
+  padding: clamp(1.6rem, 3.5vw, 2.75rem);
+  border-radius: 18px;
   border: 1px solid var(--color-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  background: var(--color-surface-card);
+  box-shadow: var(--color-card-shadow);
 }
 
-.socialInfo {
+.copyCol {
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
-  overflow: hidden;
+  gap: 0.75rem;
   min-width: 0;
 }
 
-.socialPlatform {
-  font-size: 0.95rem;
+.cardHeading {
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
   font-weight: 700;
-  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--color-text);
 }
 
-.socialHandle {
+.cardBody {
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+.inlineLink {
+  color: var(--color-text-strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-border);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.inlineLink:hover {
+  color: var(--color-accent-light);
+  text-decoration-color: var(--color-accent);
+}
+
+.actionCol {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.copyWrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 12px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background: var(--color-text);
+  color: var(--color-bg);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
   white-space: nowrap;
+}
+
+.copyWrapper:hover .tooltip,
+.copyWrapper:focus-within .tooltip,
+.tooltipVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.splitCopyBtn {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-chip-bg);
+  color: var(--color-text);
   overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 0.15rem;
+  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
 }
 
-.socialArrow {
-  color: var(--color-text-muted);
-  flex-shrink: 0;
-  transition: transform var(--transition-fast);
+.splitCopyBtn:hover {
+  border-color: var(--color-accent-border);
+  background: var(--color-surface-hover);
+  transform: translateY(-1px);
 }
 
-.socialCard:hover .socialArrow {
-  color: #fff;
-  transform: translate(2px, -2px);
+.splitCopyCopied {
+  border-color: var(--color-accent);
 }
 
-@media screen and (max-width: 700px) {
-  .contactSection {
-    padding: 3.5rem 1rem;
-  }
+.splitIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.9rem;
+  border-right: 1px solid var(--color-border);
+  color: var(--color-accent-light);
+}
 
-  .contentCard {
-    padding: 2.5rem 1.15rem;
-  }
+.splitValue {
+  padding: 0.78rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+}
 
-  .linkedinPrimaryBtn {
-    width: 100%;
-    justify-content: center;
-    padding: 0.85rem 1.25rem;
-    font-size: 0.95rem;
-  }
-
-  .socialGrid {
+@media screen and (max-width: 820px) {
+  .contactCard {
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 1.5rem;
+  }
+
+  .actionCol,
+  .copyWrapper {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .tooltip {
+    right: auto;
+    left: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .splitCopyBtn {
+    width: 100%;
+  }
+
+  .splitValue {
+    font-size: 0.78rem;
+    padding: 0.72rem 0.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

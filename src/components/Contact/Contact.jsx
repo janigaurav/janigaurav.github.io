@@ -1,73 +1,77 @@
+import { useState } from "react";
 import styles from "./Contact.module.css";
 import { Icon } from "../common/Icons";
 
-export const Contact = () => {
-  return (
-    <section className={styles.contactSection} id="contact">
-      <div className={styles.container}>
-        <div className={styles.contentCard}>
-          <div className={styles.glowSpot}></div>
+const PORTFOLIO_URL = "https://janigaurav.github.io/";
 
-          <div className={styles.cardHeader}>
-            <div className={styles.sectionTag}>
-              <Icon name="LinkedIn" size={14} color="#38bdf8" />
-              <span>Let&apos;s Connect</span>
-            </div>
-            <h2 className={styles.title}>Connect With Me on LinkedIn</h2>
-            <p className={styles.subtitle}>
-              I&apos;m actively open to Senior QA, SDET, and Software Engineering roles.
-              Whether you want to discuss engineering opportunities, test automation architectures,
-              or collaborate on open-source projects — reach out on LinkedIn!
+export const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(PORTFOLIO_URL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <section className="section" id="contact">
+      <div className="sectionInner">
+        <header className="sectionMasthead">
+          <div className="sectionHead">
+            <h2 className="sectionTitle">Contact</h2>
+          </div>
+        </header>
+
+        <div className={styles.contactCard}>
+          <div className={styles.copyCol}>
+            <h3 className={styles.cardHeading}>Let&apos;s build reliable software together</h3>
+            <p className={styles.cardBody}>
+              Open to Senior QA, SDET, and Software Engineering roles. Reach out directly on{" "}
+              <a
+                href="https://www.linkedin.com/in/bitwisebro"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.inlineLink}
+              >
+                LinkedIn
+              </a>{" "}
+              or explore my repositories on{" "}
+              <a
+                href="https://github.com/janigaurav"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.inlineLink}
+              >
+                GitHub
+              </a>
+              .
             </p>
           </div>
 
-          {/* Primary LinkedIn Action CTA */}
-          <div className={styles.ctaWrapper}>
-            <a
-              href="https://www.linkedin.com/in/bitwisebro"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.linkedinPrimaryBtn}
-            >
-              <Icon name="LinkedIn" size={22} color="#ffffff" />
-              <span>Connect on LinkedIn</span>
-              <Icon name="ArrowUpRight" size={18} />
-            </a>
-          </div>
-
-          {/* Secondary Social Channels Grid */}
-          <div className={styles.socialGrid}>
-            <a
-              href="https://www.linkedin.com/in/bitwisebro"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialCard}
-            >
-              <div className={styles.socialIcon}>
-                <Icon name="LinkedIn" size={22} color="#38bdf8" />
-              </div>
-              <div className={styles.socialInfo}>
-                <span className={styles.socialPlatform}>LinkedIn</span>
-                <span className={styles.socialHandle}>linkedin.com/in/bitwisebro</span>
-              </div>
-              <Icon name="ArrowUpRight" size={16} className={styles.socialArrow} />
-            </a>
-
-            <a
-              href="https://github.com/janigaurav"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialCard}
-            >
-              <div className={styles.socialIcon}>
-                <Icon name="GitHub" size={22} color="#f8fafc" />
-              </div>
-              <div className={styles.socialInfo}>
-                <span className={styles.socialPlatform}>GitHub</span>
-                <span className={styles.socialHandle}>github.com/janigaurav</span>
-              </div>
-              <Icon name="ArrowUpRight" size={16} className={styles.socialArrow} />
-            </a>
+          <div className={styles.actionCol}>
+            <div className={styles.copyWrapper}>
+              <span
+                className={`${styles.tooltip} ${copied ? styles.tooltipVisible : ""}`}
+                aria-live="polite"
+              >
+                {copied ? "Copied" : "Copy link"}
+              </span>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className={`${styles.splitCopyBtn} ${copied ? styles.splitCopyCopied : ""}`}
+                aria-label="Copy portfolio URL to clipboard"
+              >
+                <span className={styles.splitIcon}>
+                  <Icon name={copied ? "Check" : "Copy"} size={16} />
+                </span>
+                <span className={styles.splitValue}>janigaurav.github.io</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

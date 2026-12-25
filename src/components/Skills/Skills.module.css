@@ -1,265 +1,81 @@
 @import "../../vars.css";
 
-.skillsSection {
-  position: relative;
-  padding: 6rem 1.5rem;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.sectionHeader {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 3rem;
+.matrix {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.sectionTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-cyan);
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.25);
-  padding: 0.35rem 0.85rem;
-  border-radius: 100px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.title {
-  font-size: clamp(2rem, 3.5vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-
-.subtitle {
-  color: var(--color-text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-
-.filterGroup {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.filterBtn {
-  padding: 0.45rem 0.95rem;
-  border-radius: 100px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--color-border);
-  transition: all var(--transition-fast);
-  white-space: nowrap;
-}
-
-.filterBtn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.filterActive {
-  color: #fff;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 4px 15px var(--color-primary-glow);
-}
-
-/* Skills Grid */
-.skillsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  gap: 1.15rem;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-.skillCard {
+  margin: 0;
   background: var(--color-surface-card);
   border: 1px solid var(--color-border);
   border-radius: 14px;
-  padding: 1rem 1.15rem;
-  display: flex;
-  align-items: center;
-  gap: 0.95rem;
-  transition: all var(--transition-normal);
+  box-shadow: var(--color-card-shadow);
+  overflow: hidden;
   width: 100%;
-  max-width: 100%;
-  min-width: 0;
   box-sizing: border-box;
 }
 
-.skillCard:hover {
-  border-color: rgba(99, 102, 241, 0.35);
-  background: rgba(20, 28, 48, 0.8);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+.row {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.34fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.skillIconWrapper {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.row:last-child {
+  border-bottom: none;
+}
+
+.rowLabel {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform var(--transition-fast);
-}
-
-.skillCard:hover .skillIconWrapper {
-  transform: scale(1.08);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.skillDetails {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  gap: 0.25rem;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.45;
   min-width: 0;
-  overflow: hidden;
 }
 
-.skillHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  width: 100%;
-}
-
-.skillName {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.levelBadge {
-  font-size: 0.65rem;
+.rowIndex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.2rem 0.45rem;
-  border-radius: 100px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  color: var(--color-accent-light);
   flex-shrink: 0;
 }
 
-.levelAdvanced {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.25);
-}
-
-.levelProficient {
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.25);
-}
-
-.levelBeginner {
-  background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.25);
-}
-
-.skillMeta {
+.rowItems {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  min-width: 0;
 }
 
-.skillTag {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+.chip {
   font-family: var(--font-mono);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Expand / Collapse Button */
-.toggleWrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 2.25rem;
-  width: 100%;
-}
-
-.toggleBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 1.4rem;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.77rem;
+  padding: 0.3rem 0.62rem;
+  border-radius: 7px;
+  background: var(--color-chip-bg);
   border: 1px solid var(--color-border);
-  color: #fff;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  backdrop-filter: blur(10px);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
 }
 
-.toggleBtn:hover {
-  background: rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.4);
-  color: var(--color-primary-light);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+.chip:hover {
+  color: var(--color-text-strong);
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
 }
 
-@media screen and (max-width: 640px) {
-  .skillsSection {
-    padding: 3.5rem 1rem;
-  }
-
-  .skillsGrid {
+@media screen and (max-width: 760px) {
+  .row {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .filterGroup {
-    gap: 0.4rem;
-  }
-
-  .filterBtn {
-    font-size: 0.75rem;
-    padding: 0.35rem 0.75rem;
+    gap: 0.8rem;
+    padding: 1.1rem 1rem;
   }
 }

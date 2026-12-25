@@ -1,34 +1,30 @@
 import styles from "./ProjectCard.module.css";
 import { Icon } from "../common/Icons";
 
-  export const ProjectCard = ({ project }) => {
-    const { title, category, description, highlights, skills, demo, source, badge } = project;
+export const ProjectCard = ({ project }) => {
+  const {
+    title,
+    category,
+    description,
+    highlights,
+    skills,
+    demo,
+    source,
+    sourceLabel,
+    impact,
+  } = project;
 
-    return (
-        <div className={styles.card}>
-          {/* Card Header */}
-          <div className={styles.cardTop}>
-            <div className={styles.badgeRow}>
-              <span className={styles.categoryBadge}>{category}</span>
-              {badge && <span className={styles.featureBadge}>{badge}</span>}
-            </div>
-            <a
-              href={source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.gitLink}
-              aria-label={`View ${title} source on GitHub`}
-            >
-              <Icon name="GitHub" size={18} />
-            </a>
-          </div>
+  return (
+    <article className={styles.card}>
+      <div className={styles.cardTop}>
+        <span className={styles.categoryBadge}>{category}</span>
+        {impact && <span className={styles.impactLine}>{impact}</span>}
+      </div>
 
-          {/* Title & Description */}
-          <h3 className={styles.title}>{title}</h3>
-          <p className={styles.description}>{description}</p>
+      <h3 className={styles.title}>{title}</h3>
+      <p className={styles.description}>{description}</p>
 
-                  {/* Key Architectural Highlights */}
-                  {highlights && highlights.length > 0 && (
+      {highlights && highlights.length > 0 && (
         <ul className={styles.highlightsList}>
           {highlights.map((item, idx) => (
             <li key={idx} className={styles.highlightItem}>
@@ -41,7 +37,6 @@ import { Icon } from "../common/Icons";
         </ul>
       )}
 
-      {/* Skills / Tech Stack Tags */}
       <div className={styles.skills}>
         {skills.map((skill, idx) => (
           <span key={idx} className={styles.skillTag}>
@@ -50,7 +45,6 @@ import { Icon } from "../common/Icons";
         ))}
       </div>
 
-      {/* Card Action Links */}
       <div className={styles.actions}>
         <a
           href={source}
@@ -58,8 +52,8 @@ import { Icon } from "../common/Icons";
           rel="noopener noreferrer"
           className={styles.primaryLink}
         >
-          <Icon name="Code" size={15} />
-          <span>Source Code</span>
+          <Icon name="GitHub" size={15} />
+          <span>{sourceLabel || "Source Code"}</span>
           <Icon name="ArrowUpRight" size={13} />
         </a>
         {demo && demo !== source && (
@@ -74,6 +68,6 @@ import { Icon } from "../common/Icons";
           </a>
         )}
       </div>
-    </div>
-                  );
+    </article>
+  );
 };

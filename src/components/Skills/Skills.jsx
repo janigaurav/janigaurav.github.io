@@ -1,108 +1,47 @@
-import { useState } from "react";
 import styles from "./Skills.module.css";
 import skillsData from "../../data/skills.json";
-import { Icon } from "../common/Icons";
+
+const CATEGORY_ORDER = [
+  "Languages & Core",
+  "Automation & QA",
+  "DevOps & Cloud",
+  "Databases",
+  "Tools & Workflow",
+  "Web & Frontend",
+];
 
 export const Skills = () => {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  const categories = [
-    "All",
-    "Languages & Core",
-    "Automation & QA",
-    "DevOps & Cloud",
-    "Databases",
-    "Tools & Workflow",
-  ];
-
-  const handleCategorySelect = (category) => {
-    setSelectedCategory(category);
-    setIsExpanded(false);
-  };
-
-  const filteredSkills =
-    selectedCategory === "All"
-      ? skillsData
-      : skillsData.filter((skill) => skill.category === selectedCategory);
-
-  const INITIAL_COUNT = 8;
-  const visibleSkills = isExpanded ? filteredSkills : filteredSkills.slice(0, INITIAL_COUNT);
-  const canToggle = filteredSkills.length > INITIAL_COUNT;
-
-  const getLevelBadgeClass = (level) => {
-    if (level === "Advanced") return styles.levelAdvanced;
-    if (level === "Beginner") return styles.levelBeginner;
-    return styles.levelProficient;
-  };
+  const grouped = CATEGORY_ORDER.map((category) => ({
+    category,
+    items: skillsData.filter((skill) => skill.category === category),
+  })).filter((group) => group.items.length > 0);
 
   return (
-    <section className={styles.skillsSection} id="skills">
-      <div className={styles.container}>
-        <div className={styles.sectionHeader}>
-          <div className={styles.sectionTag}>
-            <Icon name="Cpu" size={14} />
-            <span>Technical Capabilities</span>
+    <section className="section" id="skills">
+      <div className="sectionInner">
+        <header className="sectionMasthead">
+          <div className="sectionHead">
+            <h2 className="sectionTitle">Skills</h2>
+            <p className="sectionSubtitle">
+              Tools I use across test automation, backend services, and CI/CD pipelines.
+            </p>
           </div>
-          <h2 className={styles.title}>Skills &amp; Technologies</h2>
-          <p className={styles.subtitle}>
-            A comprehensive toolkit across end-to-end automation, backend services, 
-            performance benchmarking, and cloud infrastructure.
-          </p>
+        </header>
 
-          {/* Filter Pills */}
-          <div className={styles.filterGroup}>
-            {categories.map((category) => (
-              <button
-                key={category}
-                className={`${styles.filterBtn} ${selectedCategory === category ? styles.filterActive : ""}`}
-                onClick={() => handleCategorySelect(category)}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Skills Grid */}
-        <div className={styles.skillsGrid}>
-          {visibleSkills.map((skill, idx) => (
-            <div key={idx} className={styles.skillCard}>
-              <div className={styles.skillIconWrapper}>
-                <Icon name={skill.icon} size={28} />
-              </div>
-              <div className={styles.skillDetails}>
-                <div className={styles.skillHeader}>
-                  <h4 className={styles.skillName}>{skill.name}</h4>
-                  <span className={`${styles.levelBadge} ${getLevelBadgeClass(skill.level)}`}>
-                    {skill.level}
+        <dl className={styles.matrix}>
+          {grouped.map(({ category, items }) => (
+            <div key={category} className={styles.row}>
+              <dt className={styles.rowLabel}>{category}</dt>
+              <dd className={styles.rowItems}>
+                {items.map((item) => (
+                  <span key={item.name} className={styles.chip}>
+                    {item.name}
                   </span>
-                </div>
-                <div className={styles.skillMeta}>
-                  <span className={styles.skillTag}>{skill.tag}</span>
-                </div>
-              </div>
+                ))}
+              </dd>
             </div>
           ))}
-        </div>
-
-        {/* Expand / Collapse Toggle Button */}
-        {canToggle && (
-          <div className={styles.toggleWrapper}>
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className={styles.toggleBtn}
-              aria-expanded={isExpanded}
-            >
-              <span>
-                {isExpanded
-                  ? "Show Fewer Skills"
-                  : `Show All Skills (${filteredSkills.length})`}
-              </span>
-              <Icon name={isExpanded ? "ChevronUp" : "ChevronDown"} size={16} />
-            </button>
-          </div>
-        )}
+        </dl>
       </div>
     </section>
   );

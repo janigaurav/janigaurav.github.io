@@ -1,0 +1,221 @@
+@import "../../vars.css";
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.nowPanel,
+.notesPanel {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--color-card-shadow);
+  padding: 0 1.5rem;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panelTitle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.panelCount {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-accent-light);
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-accent-light);
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+.nowList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nowItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nowItem:last-child {
+  border-bottom: none;
+}
+
+.nowLabel {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-accent-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.nowDetail {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.notesList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.noteItem {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.noteItem:last-child {
+  border-bottom: none;
+}
+
+.noteTrigger {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  text-align: left;
+  color: inherit;
+}
+
+.noteTrigger:hover .noteTitle {
+  color: var(--color-accent-light);
+}
+
+.noteHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.noteMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.noteTag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.14rem 0.5rem;
+  border-radius: 5px;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent-light);
+  text-transform: uppercase;
+}
+
+.noteRead {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.noteTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.38;
+  transition: color var(--transition-fast);
+}
+
+.noteSummary {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.noteChevron {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.noteBody {
+  padding: 0 0 1.25rem;
+}
+
+.takeawayList {
+  list-style: none;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: var(--color-chip-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.takeawayItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.takeawayMark {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--color-accent-light);
+  flex-shrink: 0;
+  margin-top: 0.55rem;
+}
+
+@media screen and (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .nowPanel,
+  .notesPanel {
+    padding: 0 1.1rem;
+  }
+}

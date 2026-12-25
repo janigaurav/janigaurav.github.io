@@ -6,95 +6,99 @@ import { Icon } from "../common/Icons";
 
 export const Projects = () => {
   const [filter, setFilter] = useState("All");
-  const [isExpanded, setIsExpanded] = useState(false);
 
   const categories = ["All", "Automation", "Backend", "Tools"];
-
-  const handleFilterSelect = (cat) => {
-    setFilter(cat);
-    setIsExpanded(false);
-  };
 
   const filteredProjects =
     filter === "All"
       ? projectsData
       : projectsData.filter((p) => p.category === filter);
 
-  const INITIAL_COUNT = 4;
-  const visibleProjects = isExpanded ? filteredProjects : filteredProjects.slice(0, INITIAL_COUNT);
-  const canToggle = filteredProjects.length > INITIAL_COUNT;
+  const featuredProjects =
+    filter === "All"
+      ? filteredProjects.filter((p) => p.featured)
+      : filteredProjects;
+
+  const indexProjects =
+    filter === "All" ? filteredProjects.filter((p) => !p.featured) : [];
 
   return (
-        <section className={styles.projectsSection} id="projects">
-          <div className={styles.container}>
-            <div className={styles.sectionHeader}>
-              <div className={styles.sectionTag}>
-                <Icon name="Code" size={14} />
-                <span>Featured Work</span>
-              </div>
-              <h2 className={styles.title}>Engineered Projects</h2>
-              <p className={styles.subtitle}>
-                A showcase of automated test frameworks, backend utilities,
-                and open-source developer tooling built for performance and reliability.
-              </p>
-
-              {/* Filter Pills */}
-              <div className={styles.filterGroup}>
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    className={`${styles.filterBtn} ${filter === cat ? styles.filterActive : ""}`}
-                    onClick={() => handleFilterSelect(cat)}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Projects Grid */}
-            <div className={styles.grid}>
-              {visibleProjects.map((project, idx) => (
-                <ProjectCard key={idx} project={project} />
-              ))}
-            </div>
-
-            {/* Expand / Collapse Toggle Button */}
-            {canToggle && (
-              <div className={styles.toggleWrapper}>
-                <button
-                  onClick={() => setIsExpanded(!isExpanded)}
-                  className={styles.toggleBtn}
-                  aria-expanded={isExpanded}
-                >
-                  <span>
-                    {isExpanded
-                      ? "Show Fewer Projects"
-                      : `Show All Projects (${filteredProjects.length})`}
-                  </span>
-                  <Icon name={isExpanded ? "ChevronUp" : "ChevronDown"} size={16} />
-                </button>
-              </div>
-            )}
-
-            {/* GitHub Callout Footer */}
-            <div className={styles.githubCallout}>
-              <div className={styles.calloutText}>
-                <h4>Looking for more code repositories?</h4>
-                <p>Explore all automated suites, scripts, and open-source contributions on GitHub.</p>
-              </div>
-              <a
-                href="https://github.com/janigaurav"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.calloutBtn}
-              >
-                <Icon name="GitHub" size={18} />
-                <span>Visit @janigaurav on GitHub</span>
-                <Icon name="ArrowUpRight" size={14} />
-              </a>
-            </div>
+    <section className="section" id="projects">
+      <div className="sectionInner">
+        <header className="sectionMasthead">
+          <div className="sectionHead">
+            <h2 className="sectionTitle">Projects</h2>
+            <p className="sectionSubtitle">
+              Selected automation frameworks, backend services, and open-source CLI utilities.
+            </p>
           </div>
-        </section>
-        );
+        </header>
+
+        {/* Filter Toolbar */}
+        <div className={styles.controls}>
+          <div className={styles.filterGroup} role="group" aria-label="Filter projects by category">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`${styles.filterBtn} ${filter === cat ? styles.filterActive : ""}`}
+                aria-pressed={filter === cat}
+                onClick={() => setFilter(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Featured Projects Grid */}
+        <div className={styles.grid}>
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
+
+        {/* Open Source & Utilities Index (when viewing All) */}
+        {indexProjects.length > 0 && (
+          <div className={styles.indexSection}>
+            <div className={styles.indexHeader}>
+              <span className={styles.indexTitle}>More Open Source</span>
+            </div>
+            <ul className={styles.indexList}>
+              {indexProjects.map((project) => (
+                <li key={project.title} className={styles.indexRow}>
+                  <a
+                    href={project.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.indexLink}
+                  >
+                    <div className={styles.indexMain}>
+                      <div className={styles.indexTitleRow}>
+                        <span className={styles.indexName}>{project.title}</span>
+                        <span className={styles.indexCategory}>{project.category}</span>
+                      </div>
+                      <p className={styles.indexDesc}>{project.description}</p>
+                    </div>
+                    <div className={styles.indexRight}>
+                      <div className={styles.indexTags}>
+                        {project.skills.slice(0, 2).map((skill) => (
+                          <span key={skill} className={styles.indexTag}>
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                      <span className={styles.indexArrow} aria-hidden="true">
+                        <Icon name="ArrowUpRight" size={16} />
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
 };
