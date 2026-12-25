@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="15%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#fbfbfa" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(15,23,42,0.045)" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#fbfbfa" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#ffffff" stroke="#e5e7eb" stroke-width="2" />
+  <rect x="112" y="150" width="56" height="4" rx="2" fill="#059669" />
+  <circle cx="118" cy="112" r="7" fill="#059669" />
+  <text x="138" y="119" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#64748b">@janigaurav</text>
+  <text x="112" y="265" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="72" font-weight="700" fill="#0f172a">Gaurav Jani</text>
+  <text x="112" y="335" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="600" fill="#047857">SDET - II @ Diligent</text>
+  <text x="112" y="415" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" fill="#475569">Test automation, Dockerized API mocks &amp; CI quality gates</text>
+  <text x="112" y="505" font-family="monospace" font-size="22" fill="#64748b">https://janigaurav.github.io</text>
+</svg>
