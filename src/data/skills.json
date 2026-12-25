@@ -84,6 +84,20 @@
     "tag": "API Testing"
   },
   {
+    "name": "API Testing",
+    "category": "Automation & QA",
+    "icon": "Activity",
+    "level": "Advanced",
+    "tag": "Contract & Integration"
+  },
+  {
+    "name": "AI-Assisted QA",
+    "category": "Automation & QA",
+    "icon": "Sparkles",
+    "level": "Advanced",
+    "tag": "Prompt Workflows"
+  },
+  {
     "name": "Docker & Podman",
     "category": "DevOps & Cloud",
     "icon": "Docker",

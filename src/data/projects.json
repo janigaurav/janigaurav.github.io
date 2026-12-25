@@ -1,28 +1,10 @@
 [
   {
-    "title": "Serverless Telegram Bot",
-    "category": "Backend",
-    "description": "Event-driven, serverless Telegram bot leveraging cloud functions and webhooks for real-time messaging, zero idle compute costs, and automated serverless workflows.",
-    "highlights": [
-      "Serverless architecture deploying on cloud functions with instant cold-start",
-      "Telegram Webhook dispatching for high throughput event handling",
-      "Modular command routing, async handlers, and secure token lifecycle"
-    ],
-    "skills": [
-      "Serverless",
-      "Cloud Functions",
-      "Telegram Bot API",
-      "Node.js",
-      "Webhooks"
-    ],
-    "demo": "https://github.com/janigaurav/Serverless-Telegram-Bot",
-    "source": "https://github.com/janigaurav/Serverless-Telegram-Bot",
-    "badge": "Serverless Cloud"
-  },
-  {
     "title": "Playwright Modern E2E & API Test Harness",
     "category": "Automation",
-    "description": "High-velocity test automation suite demonstrating modern end-to-end testing, network interception, visual regression, and API contract assertions.",
+    "featured": true,
+    "impact": "Zero-flake CI gates • 3 browser engines",
+    "description": "High-velocity test automation architecture demonstrating modern end-to-end testing, network interception, visual regression, and API contract assertions.",
     "highlights": [
       "Parallel multi-worker execution across Chromium, Firefox & WebKit",
       "Network mocking, auth state reuse, and API stubbing",
@@ -37,11 +19,14 @@
     ],
     "demo": "https://github.com/janigaurav",
     "source": "https://github.com/janigaurav",
-    "badge": "Modern Testing"
+    "sourceLabel": "Explore on GitHub",
+    "badge": "Architecture Blueprint"
   },
   {
     "title": "Selenium-Java Test Automation Framework",
     "category": "Automation",
+    "featured": true,
+    "impact": "Data-driven POM • Auto failure capture",
     "description": "Enterprise-grade Page Object Model (POM) test automation framework POC for web applications with data-driven testing, custom listeners, and robust reporting.",
     "highlights": [
       "Page Object Model architecture with PageFactory",
@@ -59,6 +44,28 @@
     "demo": "https://github.com/janigaurav/OrangeHRM-Selenium-POC",
     "source": "https://github.com/janigaurav/OrangeHRM-Selenium-POC",
     "badge": "Enterprise Framework"
+  },
+  {
+    "title": "Serverless Telegram Bot",
+    "category": "Backend",
+    "featured": true,
+    "impact": "Zero idle cost • Webhook event-driven",
+    "description": "Event-driven, serverless Telegram bot leveraging cloud functions and webhooks for real-time messaging, zero idle compute costs, and automated serverless workflows.",
+    "highlights": [
+      "Serverless architecture deploying on cloud functions with instant cold-start",
+      "Telegram Webhook dispatching for high throughput event handling",
+      "Modular command routing, async handlers, and secure token lifecycle"
+    ],
+    "skills": [
+      "Serverless",
+      "Cloud Functions",
+      "Telegram Bot API",
+      "Node.js",
+      "Webhooks"
+    ],
+    "demo": "https://github.com/janigaurav/Serverless-Telegram-Bot",
+    "source": "https://github.com/janigaurav/Serverless-Telegram-Bot",
+    "badge": "Serverless Cloud"
   },
   {
     "title": "HandleHunt",

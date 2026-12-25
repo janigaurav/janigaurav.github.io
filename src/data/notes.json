@@ -1,0 +1,55 @@
+{
+  "nowUpdated": "Dec 2026",
+  "nowItems": [
+    {
+      "label": "Role",
+      "detail": "Leading test automation architecture as SDET - II at Diligent in Bengaluru."
+    },
+    {
+      "label": "Focus",
+      "detail": "Scaling Playwright + TypeScript suites with Dockerized API mocks for deterministic CI gates."
+    },
+    {
+      "label": "Exploring",
+      "detail": "AI-assisted failure triage, contract verification, and faster developer feedback loops."
+    }
+  ],
+  "notes": [
+    {
+      "id": "docker-mocks",
+      "tag": "Architecture",
+      "readTime": "3 min note",
+      "title": "Isolating Flaky E2E Suites with Dockerized API Mocks",
+      "summary": "Why shared staging environments break CI confidence—and how containerized service virtualization cuts suite runtime and flakiness.",
+      "takeaways": [
+        "Run deterministic mock containers beside Playwright workers in GitHub Actions so tests never race on shared staging state.",
+        "Seed per-worker test fixtures via lightweight HTTP control endpoints before each spec rather than hitting live upstream microservices.",
+        "Keep a thin nightly contract suite against real endpoints so mock schemas never silently drift from production."
+      ]
+    },
+    {
+      "id": "k6-concurrency",
+      "tag": "Performance",
+      "readTime": "4 min note",
+      "title": "Catching Concurrency Memory Leaks with k6 & p99 Baselines",
+      "summary": "Average response times hide tail latency degradation. Stepping virtual users reveals connection-pool exhaustion early.",
+      "takeaways": [
+        "Pair ramped arrival-rate stages with strict p95/p99 threshold gates in CI rather than relying on mean latency.",
+        "Correlate rising p99 latency under steady load with heap snapshots and unclosed DB/HTTP clients.",
+        "Fail the pipeline automatically when error rate or tail latency crosses SLA thresholds."
+      ]
+    },
+    {
+      "id": "hybrid-pom",
+      "tag": "Playwright",
+      "readTime": "2 min note",
+      "title": "Hybrid Page Objects + API Fixtures Without Over-Abstraction",
+      "summary": "Keeping Page Objects thin and composing authenticated state via API setup makes tests readable and trivial to debug.",
+      "takeaways": [
+        "Authenticate once via API request context and reuse storageState across workers instead of logging in through the UI every spec.",
+        "Expose domain actions on Page Objects (checkoutWithPayment) and keep assertions inside the spec file so failures point to the exact line.",
+        "Combine route interception with DOM assertions to verify both payload contracts and user-visible states in a single pass."
+      ]
+    }
+  ]
+}
