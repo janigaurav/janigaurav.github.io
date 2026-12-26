@@ -13,6 +13,7 @@ import styles from "./App.module.css";
 
 function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [activeNoteId, setActiveNoteId] = useState(null);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -29,12 +30,12 @@ function App() {
     <div className={styles.appContainer}>
       <Navbar />
       <main id="main-content">
-        <Hero />
+        <Hero onOpenNote={setActiveNoteId} />
         <About />
         <Skills />
         <Experience />
         <Projects />
-        <Notes />
+        <Notes activeNoteId={activeNoteId} onSelectNote={setActiveNoteId} />
         <Contact />
       </main>
       <Footer />

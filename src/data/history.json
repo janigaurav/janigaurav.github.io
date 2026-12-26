@@ -8,15 +8,14 @@
     "endDate": "Present",
     "experiences": [
       "Promoted to SDET - II (Oct 2026); architected a Playwright and TypeScript hybrid framework from scratch, automating 3,000+ API and E2E UI tests and cutting regression from 2 days to 3–4 hours.",
-      "Built isolated test-account provisioning with automatic reset-to-default cleanup for conflict-free parallel runs that scale as accounts are added.",
-      "Engineered Dockerized API mocks and GitHub Actions quality gates to isolate microservice dependencies and catch regressions before merge.",
+      "Built a User Store that allocates and locks pooled test users per test, then resets permissions and state afterward so parallel runs never collide.",
+      "Maintain GitHub Actions quality gates to run reliable regression checks and catch issues before merge.",
       "Integrated AI workflows and structured prompt engineering across requirement analysis, test case design, UI/API automation, and exploratory testing."
     ],
     "skills": [
       "Playwright",
       "TypeScript",
       "Java",
-      "Docker",
       "GitHub Actions",
       "MongoDB",
       "API Testing",
@@ -34,6 +33,7 @@
     "endDate": "Jan 2025",
     "experiences": [
       "Delivered impactful automation testing solutions for enterprise clients and major brands including Ribbon and AIRR Labs.",
+      "Built Dockerized API mocks for AIRR Labs to simulate third-party e-commerce integrations (including TikTok), unblocking end-to-end testing in the test environment.",
       "Architected and maintained end-to-end automated test suites achieving 90%+ regression coverage for an enterprise E-Commerce PaaS product.",
       "Engineered comprehensive full-stack QA frameworks using Selenium WebDriver (Java), Playwright, and Appium for cross-browser and cross-platform validation.",
       "Conducted load and stress testing using k6 and JMeter for IaaS/PaaS cloud infrastructure, identifying concurrency memory leaks and latency bottlenecks.",
@@ -43,6 +43,7 @@
       "Selenium",
       "Playwright",
       "Java",
+      "Docker",
       "k6",
       "Postman",
       "CI/CD",

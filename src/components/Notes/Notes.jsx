@@ -2,97 +2,142 @@ import { useState } from "react";
 import styles from "./Notes.module.css";
 import notesData from "../../data/notes.json";
 import { Icon } from "../common/Icons";
+import { NoteDiagram } from "../common/NoteDiagram";
+import { NoteReader } from "./NoteReader";
 
-export const Notes = () => {
-  const [openId, setOpenId] = useState(notesData.notes[0]?.id ?? null);
+export const Notes = ({ activeNoteId, onSelectNote }) => {
+  const [view, setView] = useState("grid");
 
-  const toggleNote = (id) => {
-    setOpenId((prev) => (prev === id ? null : id));
-  };
+  const activeIndex = activeNoteId
+    ? notesData.notes.findIndex((n) => n.id === activeNoteId)
+    : -1;
+  const activeNote = activeIndex >= 0 ? notesData.notes[activeIndex] : null;
+  const nextNote =
+    activeIndex >= 0 && notesData.notes.length > 1
+      ? notesData.notes[(activeIndex + 1) % notesData.notes.length]
+      : null;
 
   return (
     <section className="section" id="notes">
       <div className="sectionInner">
         <header className="sectionMasthead">
-          <div className="sectionHead">
-            <h2 className="sectionTitle">Now &amp; Notes</h2>
-            <p className="sectionSubtitle">
-              What I&apos;m currently focused on and a few short notes from building test systems.
-            </p>
+          <div className={styles.mastheadRow}>
+            <div className="sectionHead">
+              <h2 className="sectionTitle">Now &amp; Notes</h2>
+              <p className="sectionSubtitle">
+                What I&apos;m currently focused on and short engineering notes from building
+                deterministic test systems.
+              </p>
+            </div>
+
+            <div
+              className={styles.viewToggle}
+              role="group"
+              aria-label="Toggle notes view mode"
+            >
+              <button
+                type="button"
+                className={`${styles.toggleBtn} ${view === "grid" ? styles.toggleActive : ""}`}
+                aria-pressed={view === "grid"}
+                onClick={() => setView("grid")}
+              >
+                <Icon name="Grid" size={14} />
+                <span>Grid</span>
+              </button>
+              <button
+                type="button"
+                className={`${styles.toggleBtn} ${view === "list" ? styles.toggleActive : ""}`}
+                aria-pressed={view === "list"}
+                onClick={() => setView("list")}
+              >
+                <Icon name="List" size={14} />
+                <span>List</span>
+              </button>
+            </div>
           </div>
         </header>
 
-        <div className={styles.layout}>
-          {/* Left: Now Card */}
-          <aside className={styles.nowPanel} aria-label="Current focus">
-            <div className={styles.panelHeader}>
-              <span className={styles.panelTitle}>Now</span>
-              <span className={styles.liveBadge}>
-                <span className={styles.liveDot} />
-                Active
-              </span>
-            </div>
-
-            <dl className={styles.nowList}>
-              {notesData.nowItems.map((item) => (
-                <div key={item.label} className={styles.nowItem}>
-                  <dt className={styles.nowLabel}>{item.label}</dt>
-                  <dd className={styles.nowDetail}>{item.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-
-          {/* Right: Expandable Engineering Notes */}
-          <div className={styles.notesPanel}>
-            <div className={styles.panelHeader}>
-              <span className={styles.panelTitle}>Notes</span>
-            </div>
-
-            <ul className={styles.notesList}>
-              {notesData.notes.map((note) => {
-                const isOpen = openId === note.id;
-                return (
-                  <li key={note.id} className={styles.noteItem}>
-                    <button
-                      type="button"
-                      className={styles.noteTrigger}
-                      aria-expanded={isOpen}
-                      aria-controls={`note-panel-${note.id}`}
-                      onClick={() => toggleNote(note.id)}
-                    >
-                      <div className={styles.noteHeader}>
-                        <div className={styles.noteMeta}>
-                          <span className={styles.noteTag}>{note.tag}</span>
-                          <span className={styles.noteRead}>{note.readTime}</span>
-                        </div>
-                        <h3 className={styles.noteTitle}>{note.title}</h3>
-                        <p className={styles.noteSummary}>{note.summary}</p>
-                      </div>
-                      <span className={styles.noteChevron} aria-hidden="true">
-                        <Icon name={isOpen ? "ChevronUp" : "ChevronDown"} size={18} />
-                      </span>
-                    </button>
-
-                    {isOpen && (
-                      <div id={`note-panel-${note.id}`} className={styles.noteBody}>
-                        <ul className={styles.takeawayList}>
-                          {note.takeaways.map((point) => (
-                            <li key={point} className={styles.takeawayItem}>
-                              <span className={styles.takeawayMark} aria-hidden="true" />
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+        {/* Compact Now bar */}
+        <aside className={styles.nowStrip} aria-label="Current focus">
+          <div className={styles.nowHead}>
+            <span className={styles.liveDot} aria-hidden="true" />
+            <span className={styles.nowEyebrow}>Now · {notesData.nowUpdated}</span>
           </div>
-        </div>
+          <dl className={styles.nowGrid}>
+            {notesData.nowItems.map((item) => (
+              <div key={item.label} className={styles.nowItem}>
+                <dt className={styles.nowLabel}>{item.label}</dt>
+                <dd className={styles.nowDetail}>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+
+        {/* Articles: Grid or List */}
+        {view === "grid" ? (
+          <div className={styles.grid}>
+            {notesData.notes.map((note) => (
+              <button
+                key={note.id}
+                type="button"
+                className={styles.card}
+                onClick={() => onSelectNote(note.id)}
+              >
+                <div className={styles.cardDiagram}>
+                  <NoteDiagram variant={note.id} compact />
+                </div>
+                <div className={styles.cardBody}>
+                  <div className={styles.metaRow}>
+                    <span className={styles.noteTag}>{note.tag}</span>
+                    <span className={styles.noteMeta}>
+                      {note.date} · {note.readTime}
+                    </span>
+                  </div>
+                  <h3 className={styles.noteTitle}>{note.title}</h3>
+                  <p className={styles.noteSummary}>{note.summary}</p>
+                  <span className={styles.readLink}>
+                    <span>Read note</span>
+                    <Icon name="ArrowRight" size={14} />
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <ul className={styles.list}>
+            {notesData.notes.map((note) => (
+              <li key={note.id} className={styles.listRow}>
+                <button
+                  type="button"
+                  className={styles.listBtn}
+                  onClick={() => onSelectNote(note.id)}
+                >
+                  <div className={styles.listMain}>
+                    <div className={styles.metaRow}>
+                      <span className={styles.noteTag}>{note.tag}</span>
+                      <span className={styles.noteMeta}>
+                        {note.date} · {note.readTime}
+                      </span>
+                    </div>
+                    <h3 className={styles.noteTitle}>{note.title}</h3>
+                    <p className={styles.noteSummary}>{note.summary}</p>
+                  </div>
+                  <span className={styles.listArrow} aria-hidden="true">
+                    <Icon name="ArrowRight" size={17} />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
+
+      <NoteReader
+        note={activeNote}
+        onClose={() => onSelectNote(null)}
+        onNext={nextNote ? () => onSelectNote(nextNote.id) : undefined}
+        nextTitle={nextNote?.title}
+      />
     </section>
   );
 };

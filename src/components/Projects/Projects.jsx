@@ -2,12 +2,15 @@ import { useState } from "react";
 import styles from "./Projects.module.css";
 import projectsData from "../../data/projects.json";
 import { ProjectCard } from "./ProjectCard";
+import { CaseStudyDrawer } from "./CaseStudyDrawer";
 import { Icon } from "../common/Icons";
 
 export const Projects = () => {
   const [filter, setFilter] = useState("All");
+  const [activeCaseStudy, setActiveCaseStudy] = useState(null);
 
   const categories = ["All", "Automation", "Backend", "Tools"];
+  const caseStudyProjects = projectsData.filter((p) => Boolean(p.caseStudy));
 
   const filteredProjects =
     filter === "All"
@@ -21,6 +24,14 @@ export const Projects = () => {
 
   const indexProjects =
     filter === "All" ? filteredProjects.filter((p) => !p.featured) : [];
+
+  const currentCaseIndex = activeCaseStudy
+    ? caseStudyProjects.findIndex((p) => p.title === activeCaseStudy.title)
+    : -1;
+  const nextCaseProject =
+    currentCaseIndex >= 0 && caseStudyProjects.length > 1
+      ? caseStudyProjects[(currentCaseIndex + 1) % caseStudyProjects.length]
+      : null;
 
   return (
     <section className="section" id="projects">
@@ -54,7 +65,11 @@ export const Projects = () => {
         {/* Featured Projects Grid */}
         <div className={styles.grid}>
           {featuredProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
+            <ProjectCard
+              key={project.title}
+              project={project}
+              onOpenCaseStudy={setActiveCaseStudy}
+            />
           ))}
         </div>
 
@@ -99,6 +114,15 @@ export const Projects = () => {
           </div>
         )}
       </div>
+
+      <CaseStudyDrawer
+        project={activeCaseStudy}
+        onClose={() => setActiveCaseStudy(null)}
+        onNext={
+          nextCaseProject ? () => setActiveCaseStudy(nextCaseProject) : undefined
+        }
+        nextTitle={nextCaseProject?.title}
+      />
     </section>
   );
 };

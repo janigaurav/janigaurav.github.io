@@ -1,7 +1,7 @@
 import styles from "./ProjectCard.module.css";
 import { Icon } from "../common/Icons";
 
-export const ProjectCard = ({ project }) => {
+export const ProjectCard = ({ project, onOpenCaseStudy }) => {
   const {
     title,
     category,
@@ -12,6 +12,7 @@ export const ProjectCard = ({ project }) => {
     source,
     sourceLabel,
     impact,
+    caseStudy,
   } = project;
 
   return (
@@ -46,26 +47,51 @@ export const ProjectCard = ({ project }) => {
       </div>
 
       <div className={styles.actions}>
-        <a
-          href={source}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.primaryLink}
-        >
-          <Icon name="GitHub" size={15} />
-          <span>{sourceLabel || "Source Code"}</span>
-          <Icon name="ArrowUpRight" size={13} />
-        </a>
-        {demo && demo !== source && (
-          <a
-            href={demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondaryLink}
-          >
-            <span>Live Demo</span>
-            <Icon name="ExternalLink" size={13} />
-          </a>
+        {caseStudy && onOpenCaseStudy ? (
+          <>
+            <button
+              type="button"
+              onClick={() => onOpenCaseStudy(project)}
+              className={styles.primaryLink}
+            >
+              <Icon name="BookOpen" size={14} />
+              <span>Case study</span>
+              <Icon name="ArrowRight" size={13} />
+            </button>
+            <a
+              href={source}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.secondaryLink}
+            >
+              <Icon name="GitHub" size={14} />
+              <span>{sourceLabel || "Source"}</span>
+            </a>
+          </>
+        ) : (
+          <>
+            <a
+              href={source}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.primaryLink}
+            >
+              <Icon name="GitHub" size={15} />
+              <span>{sourceLabel || "Source Code"}</span>
+              <Icon name="ArrowUpRight" size={13} />
+            </a>
+            {demo && demo !== source && (
+              <a
+                href={demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.secondaryLink}
+              >
+                <span>Live Demo</span>
+                <Icon name="ExternalLink" size={13} />
+              </a>
+            )}
+          </>
         )}
       </div>
     </article>

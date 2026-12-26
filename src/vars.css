@@ -13,8 +13,8 @@
   --color-border: #e5e7eb;
   --color-border-strong: #cbd5e1;
   --color-card-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
-  --color-grid-line: rgba(15, 23, 42, 0.035);
-  --color-grid-glow: rgba(16, 185, 129, 0.06);
+  --color-grid-line: rgba(15, 23, 42, 0.04);
+  --color-grid-glow: rgba(16, 185, 129, 0.05);
 
   /* Single accent: emerald */
   --color-accent: #059669;
@@ -22,6 +22,7 @@
   --color-accent-dark: #065f46;
   --color-accent-fg: #ffffff;
   --color-accent-soft: #e6f6ee;
+  --color-mark-bg: rgba(5, 150, 105, 0.14);
   --color-accent-border: rgba(5, 150, 105, 0.28);
   --color-accent-glow: rgba(5, 150, 105, 0.14);
 
@@ -51,7 +52,7 @@
   --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
 
   /* Layout */
-  --max-width: 960px;
+  --max-width: 1080px;
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);

@@ -1,32 +1,101 @@
 @import "../../vars.css";
 
-.bioWrap {
+.introLead {
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.52;
+  color: var(--color-text);
+  letter-spacing: -0.015em;
+  max-width: 680px;
+}
+
+.editorialRows {
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
-  max-width: 760px;
+  border-top: 1px solid var(--color-border);
 }
 
-.lead {
-  font-size: clamp(1.12rem, 1.9vw, 1.32rem);
-  font-weight: 500;
-  line-height: 1.55;
-  color: var(--color-text);
-  letter-spacing: -0.01em;
+.row {
+  display: grid;
+  grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: start;
 }
 
-.paragraphs {
+.rowLabel {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-top: 0.25rem;
+}
+
+.rowBody {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  max-width: 68ch;
   color: var(--color-text-secondary);
-  font-size: 0.98rem;
-  line-height: 1.7;
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+
+.pullQuote {
+  margin-top: 2.5rem;
+  padding: 1.75rem 2rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface-card);
+  border-top: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0 14px 14px 0;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.quoteLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-accent-light);
+}
+
+.pullQuote p {
+  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+  font-weight: 500;
+  line-height: 1.58;
+  color: var(--color-text-strong);
+  letter-spacing: -0.015em;
 }
 
 .metaNote {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--color-text-muted);
-  padding-top: 0.5rem;
+  padding-top: 1.75rem;
+}
+
+@media screen and (max-width: 760px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    padding: 1.5rem 0;
+  }
+
+  .rowBody {
+    font-size: 0.98rem;
+  }
+
+  .pullQuote {
+    padding: 1.35rem 1.25rem;
+    margin-top: 2rem;
+  }
 }

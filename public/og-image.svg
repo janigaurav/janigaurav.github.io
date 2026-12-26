@@ -17,6 +17,6 @@
   <text x="138" y="119" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#64748b">@janigaurav</text>
   <text x="112" y="265" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="72" font-weight="700" fill="#0f172a">Gaurav Jani</text>
   <text x="112" y="335" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="600" fill="#047857">SDET - II @ Diligent</text>
-  <text x="112" y="415" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" fill="#475569">Test automation, Dockerized API mocks &amp; CI quality gates</text>
+  <text x="112" y="415" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" fill="#475569">Test automation, parallel test infrastructure &amp; CI quality gates</text>
   <text x="112" y="505" font-family="monospace" font-size="22" fill="#64748b">https://janigaurav.github.io</text>
 </svg>

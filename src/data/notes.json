@@ -7,7 +7,7 @@
     },
     {
       "label": "Focus",
-      "detail": "Scaling Playwright + TypeScript suites with Dockerized API mocks for deterministic CI gates."
+      "detail": "Scaling Playwright + TypeScript suites with a locked User Store pool for parallel-safe CI runs."
     },
     {
       "label": "Exploring",
@@ -18,21 +18,33 @@
     {
       "id": "docker-mocks",
       "tag": "Architecture",
-      "readTime": "3 min note",
-      "title": "Isolating Flaky E2E Suites with Dockerized API Mocks",
-      "summary": "Why shared staging environments break CI confidence—and how containerized service virtualization cuts suite runtime and flakiness.",
+      "date": "Dec 2026",
+      "readTime": "3 min read",
+      "title": "Testing Third-Party E-Commerce Flows with Dockerized API Mocks",
+      "summary": "When integrations like TikTok block reliable test runs, mocking external APIs in Docker lets your service exercise every flow safely.",
+      "body": [
+        "E-commerce platforms rarely live in isolation. Once workflows depend on third-party integrations like TikTok, end-to-end testing in a test environment hits walls—missing sandboxes, rate limits, auth hurdles, and side effects you don't control.",
+        "Running Dockerized API mocks for those external dependencies lets the service under test talk to realistic endpoints locally and in CI, exercising happy paths and edge cases without relying on live partner APIs.",
+        "Keep mock contracts thin and aligned with real API docs so integration behavior stays accurate without slowing down test feedback."
+      ],
       "takeaways": [
-        "Run deterministic mock containers beside Playwright workers in GitHub Actions so tests never race on shared staging state.",
-        "Seed per-worker test fixtures via lightweight HTTP control endpoints before each spec rather than hitting live upstream microservices.",
-        "Keep a thin nightly contract suite against real endpoints so mock schemas never silently drift from production."
+        "Mock external third-party APIs (like e-commerce channels) in Docker when partner sandboxes block reliable testing.",
+        "Point the service under test at mock endpoints in test environments to cover success, error, and edge-case flows.",
+        "Keep mocks aligned with documented contracts so simulated responses don't silently drift."
       ]
     },
     {
       "id": "k6-concurrency",
       "tag": "Performance",
-      "readTime": "4 min note",
+      "date": "Nov 2026",
+      "readTime": "4 min read",
       "title": "Catching Concurrency Memory Leaks with k6 & p99 Baselines",
       "summary": "Average response times hide tail latency degradation. Stepping virtual users reveals connection-pool exhaustion early.",
+      "body": [
+        "An endpoint with a comfortable 120ms average response time can still ruin real users' day if the slowest 1% of requests stall for seconds. Mean latency smooths over queueing delays, retries, and connection-pool exhaustion until an outage forces everyone to notice.",
+        "When load testing IaaS and PaaS services with k6, stepping arrival-rate stages upward exposes inflection points far earlier than a single flat concurrency run. Pair those ramps with strict p95 and p99 threshold checks directly in CI so regressions fail fast instead of slipping into production.",
+        "When p99 creeps upward under steady load, that's your cue to look beyond CPU graphs—check heap snapshots, unclosed database clients, and HTTP keep-alive pools that never release connections under bursty traffic."
+      ],
       "takeaways": [
         "Pair ramped arrival-rate stages with strict p95/p99 threshold gates in CI rather than relying on mean latency.",
         "Correlate rising p99 latency under steady load with heap snapshots and unclosed DB/HTTP clients.",
@@ -42,9 +54,15 @@
     {
       "id": "hybrid-pom",
       "tag": "Playwright",
-      "readTime": "2 min note",
+      "date": "Oct 2026",
+      "readTime": "2 min read",
       "title": "Hybrid Page Objects + API Fixtures Without Over-Abstraction",
       "summary": "Keeping Page Objects thin and composing authenticated state via API setup makes tests readable and trivial to debug.",
+      "body": [
+        "Page Object Models fail when they turn into miniature frameworks of their own—hiding assertions three layers deep and forcing every spec to click through the login screen before testing anything useful.",
+        "In a hybrid Playwright + TypeScript setup, authentication and precondition setup happen once over an API request context, saving storageState for parallel workers to reuse. That immediately removes minutes of redundant UI navigation and eliminates auth-screen flake from unrelated specs.",
+        "Keep Page Objects focused on domain actions (like submitting an order or updating a workflow) and leave assertions directly inside the spec file. When a test turns red, the stack trace points straight at the broken expectation."
+      ],
       "takeaways": [
         "Authenticate once via API request context and reuse storageState across workers instead of logging in through the UI every spec.",
         "Expose domain actions on Page Objects (checkoutWithPayment) and keep assertions inside the spec file so failures point to the exact line.",

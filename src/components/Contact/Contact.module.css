@@ -49,6 +49,32 @@
   text-decoration-color: var(--color-accent);
 }
 
+.linkRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 0.4rem;
+}
+
+.dottedLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  text-decoration: underline dotted 1.5px var(--color-border-strong);
+  text-underline-offset: 6px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.dottedLink:hover {
+  color: var(--color-accent-light);
+  text-decoration-style: solid;
+  text-decoration-color: var(--color-accent);
+}
+
 .actionCol {
   display: flex;
   align-items: center;

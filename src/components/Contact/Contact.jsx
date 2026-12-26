@@ -22,34 +22,37 @@ export const Contact = () => {
       <div className="sectionInner">
         <header className="sectionMasthead">
           <div className="sectionHead">
-            <h2 className="sectionTitle">Contact</h2>
+            <h2 className="sectionTitle">Elsewhere</h2>
           </div>
         </header>
 
         <div className={styles.contactCard}>
           <div className={styles.copyCol}>
-            <h3 className={styles.cardHeading}>Let&apos;s build reliable software together</h3>
+            <h3 className={styles.cardHeading}>Find my work or say hello on LinkedIn</h3>
             <p className={styles.cardBody}>
-              Open to Senior QA, SDET, and Software Engineering roles. Reach out directly on{" "}
+              If you clicked over from my resume, you already have the essentials. The best
+              places to browse my code or connect are below.
+            </p>
+            <div className={styles.linkRow}>
               <a
                 href="https://www.linkedin.com/in/bitwisebro"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.inlineLink}
+                className={styles.dottedLink}
               >
-                LinkedIn
-              </a>{" "}
-              or explore my repositories on{" "}
+                <span>LinkedIn</span>
+                <Icon name="ArrowUpRight" size={14} />
+              </a>
               <a
                 href="https://github.com/janigaurav"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.inlineLink}
+                className={styles.dottedLink}
               >
-                GitHub
+                <span>GitHub</span>
+                <Icon name="ArrowUpRight" size={14} />
               </a>
-              .
-            </p>
+            </div>
           </div>
 
           <div className={styles.actionCol}>

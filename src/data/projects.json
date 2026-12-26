@@ -1,5 +1,6 @@
 [
   {
+    "id": "playwright-harness",
     "title": "Playwright Modern E2E & API Test Harness",
     "category": "Automation",
     "featured": true,
@@ -19,10 +20,32 @@
     ],
     "demo": "https://github.com/janigaurav",
     "source": "https://github.com/janigaurav",
-    "sourceLabel": "Explore on GitHub",
-    "badge": "Architecture Blueprint"
+    "sourceLabel": "GitHub Profile",
+    "badge": "Architecture Blueprint",
+    "caseStudy": {
+      "role": "Architecture & Implementation",
+      "context": "Internal & Blueprint Pattern",
+      "readTime": "3 min read",
+      "diagram": "playwright-user-store",
+      "summary": "A hybrid UI + API harness designed to replace slow, colliding regression runs with isolated, parallel-safe CI quality gates.",
+      "metrics": [
+        { "value": "3,000+", "label": "API & E2E tests in production pattern" },
+        { "value": "3–4 hrs", "label": "Regression runtime (down from 2 days)" },
+        { "value": "3 engines", "label": "Chromium, Firefox & WebKit coverage" }
+      ],
+      "problem": "With many user personas and permission levels, parallel tests kept colliding over shared accounts loaded straight from env files—mutating state mid-run and breaking unrelated specs.",
+      "built": [
+        "A User Store that allocates and locks a free pooled user per test instead of reading credentials from static env files.",
+        "Automatic teardown that reverts permissions and state back to baseline before returning each user to the pool.",
+        "API-first authentication reusing storageState across specs instead of clicking through login forms before every test.",
+        "Thin Page Objects exposing domain actions while keeping assertions directly inside specs so failures point to the exact line."
+      ],
+      "quote": "A reliable parallel suite is less about clever selectors and more about making sure two tests never share a user.",
+      "outcome": "Tests run freely across personas and permission updates without stepping on each other, scaling cleanly as more pooled users are added."
+    }
   },
   {
+    "id": "selenium-java-pom",
     "title": "Selenium-Java Test Automation Framework",
     "category": "Automation",
     "featured": true,
@@ -43,9 +66,30 @@
     ],
     "demo": "https://github.com/janigaurav/OrangeHRM-Selenium-POC",
     "source": "https://github.com/janigaurav/OrangeHRM-Selenium-POC",
-    "badge": "Enterprise Framework"
+    "badge": "Enterprise Framework",
+    "caseStudy": {
+      "role": "Author",
+      "context": "Open-Source POC",
+      "readTime": "2 min read",
+      "summary": "A maintainable Java + Selenium reference framework built for teams transitioning from ad-hoc scripts to structured, reportable web automation.",
+      "metrics": [
+        { "value": "3 browsers", "label": "Chrome, Firefox & Edge runner" },
+        { "value": "Data-driven", "label": "Excel fixtures via Apache POI" },
+        { "value": "Auto capture", "label": "Failure screenshots in ExtentReports" }
+      ],
+      "problem": "Early Selenium suites often grow brittle quickly: locators are duplicated across tests, test data is hard-coded inside assertions, and CI failures give developers no visual context to diagnose what broke.",
+      "built": [
+        "Structured Page Object Model using PageFactory to keep selectors centralized and readable.",
+        "Externalized test inputs via Apache POI so scenarios can be added without modifying Java test classes.",
+        "Custom TestNG listeners wired to ExtentReports to capture screenshots automatically on failure.",
+        "Maven-driven cross-browser configuration supporting Chrome, Firefox, and Edge from a single runner."
+      ],
+      "quote": "Every failing automated test should tell you what happened on the first glance—without forcing you to re-run it locally.",
+      "outcome": "Provides a clean, copyable blueprint for Java QA teams standardizing on Selenium WebDriver, TestNG, and Maven."
+    }
   },
   {
+    "id": "serverless-telegram-bot",
     "title": "Serverless Telegram Bot",
     "category": "Backend",
     "featured": true,
@@ -65,7 +109,26 @@
     ],
     "demo": "https://github.com/janigaurav/Serverless-Telegram-Bot",
     "source": "https://github.com/janigaurav/Serverless-Telegram-Bot",
-    "badge": "Serverless Cloud"
+    "badge": "Serverless Cloud",
+    "caseStudy": {
+      "role": "Author",
+      "context": "Open-Source Project",
+      "readTime": "2 min read",
+      "summary": "Replacing always-on long-polling bots with stateless webhook handlers deployed on cloud functions.",
+      "metrics": [
+        { "value": "Zero idle", "label": "Pay-per-invocation compute model" },
+        { "value": "Webhook", "label": "Push-based event dispatching" },
+        { "value": "Modular", "label": "Decoupled async command handlers" }
+      ],
+      "problem": "Long-polling Telegram bots require a process running 24/7 even when nobody is interacting with them, adding unnecessary hosting overhead and manual restart management.",
+      "built": [
+        "Replaced continuous polling loops with webhook-triggered cloud function invocations.",
+        "Organized bot commands into modular async handlers so new commands can be added without bloating the entry point.",
+        "Kept bot tokens and secrets strictly in environment configuration outside source control."
+      ],
+      "quote": "For bursty developer utilities, webhooks beat idle servers every time.",
+      "outcome": "A lightweight, low-maintenance backend template for event-driven automation and chat notifications."
+    }
   },
   {
     "title": "HandleHunt",
